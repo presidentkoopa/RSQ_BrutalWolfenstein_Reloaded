@@ -73,7 +73,12 @@ class RSQBW_Round : Actor
 			SetOrigin(pos + dir * back, false);
 			rangeLeft -= back;
 			RSQBW_Rounds.SetDelivering(true);
+			// BD22 VR's guard: from inside the shooter's own box (a gun pointed down beside the body) this hitscan hit him.
+			// He is not shootable for this one LineAttack.
+			bool shootable = target.bShootable;
+			target.bShootable = false;
 			LineAttack(shotAngle, max(rangeLeft, 4.0), shotPitch, dmg, dmgType, puffType, laf | LAF_ABSPOSITION | LAF_TARGETISSOURCE, null, pos.z, pos.x, pos.y);
+			target.bShootable = shootable;
 			RSQBW_Rounds.SetDelivering(false);
 		}
 		Destroy();

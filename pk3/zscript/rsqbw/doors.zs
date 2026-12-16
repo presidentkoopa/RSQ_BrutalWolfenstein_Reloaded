@@ -1,6 +1,6 @@
 // SLIDE A DOOR BY HAND (owner 2026-12-05: "slide by hand"). Brutal Wolfenstein's doors are polyobject sliding doors
 // (Polyobj_DoorSlide, special 8, on the door's faces: arg0 the polyobject, arg2 the byte angle it slides along, arg3 how far).
-// Put the free off hand on a door face, hold the grab button (the same one that takes magazines: rsqbw_grabbutton) and
+// Put the free off hand on a door face, hold the off trigger (the same grab that takes magazines) and
 // move the hand along the door: the door follows the hand, from shut to fully open, and stays where you let go. Use still
 // opens a door the way Brutal Wolfenstein does. A locked door asks for its key as Use does (CheckKeys).
 // The door is moved by Polyobj_OR_Move (special 92), which takes over from the door's own opening or closing.
@@ -26,6 +26,9 @@ class RSQBW_Doors : EventHandler
 
 	override void WorldLoaded(WorldEvent e)
 	{
+		// a saved game or a map come back to: the list is saved with the map, and each door's shut place with it. Rebuilt here,
+		// a door left open by hand was taken as shut where it stood: it could not be shut and went a whole travel further.
+		if ((e.IsSaveGame || e.IsReopen) && doors.Size()) return;
 		doors.Clear();
 		for (int i = 0; i < level.Lines.Size(); i++)
 		{

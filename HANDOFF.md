@@ -1,42 +1,69 @@
-# RSQ Brutal Wolf VR: handoff (2026-12-05)
+# RSQ Brutal Wolf VR: handoff (2026-12-16)
 
-VR hand-reloading 3D weapon pack for Brutal Wolfenstein II v0.2 (`ZMC-BWIIv0.2.pk3`) on QuestZDoom 17.3, built to
-BD22 VR Reloaded's standard and tied into the RSQ UBQ series. Branch `qzd-reload`.
+VR hand-reloading 3D weapon pack for Brutal Wolfenstein II v0.2 (`ZMC-BWIIv0.2.pk3`) on QuestZDoom 17.3. Branch
+`qzd-reload`. Source `pk3/`, tools `tools/`. Read first: `rsq_ubqseries/weaponsets/VR_WEAPONSET_LESSONS.md`.
 
-**Read first:** `rsq_ubqseries/weaponsets/VR_WEAPONSET_LESSONS.md` (rules, engine traps, series ties, workflow).
-**Do next:** `NEXT.md` (off-hand poses).
+## State
 
-## Where things stand
+- Build: test28, built from this commit as `/tmp/wolf_build/RSQBW-test28.pk3` (`cd pk3 && zip -r -X`). Not copied to
+  `rsq_ubqseries/weaponsets/BrutalWolf_VR/` (test27 is still the file there). Not pushed.
+- Work list: `/home/claude/reads/WOLF_READ.md` section H. Items 1 to 9 are in test28. Items 10 to 18 are open.
 
-| What | State |
-|---|---|
-| Latest build | test27, `rsq_ubqseries/weaponsets/BrutalWolf_VR/RSQBW-test27.pk3` (+ `RSQBW-TestRoom.wad`). Not headset-confirmed; netplay untested. |
-| Guns | 23 hand-reload guns + Golden P08, Blue MP40, Leichenfaust 1943; all pass `allguns.py` on test27. Nebelwerfer and Leichenfaust from the owner's models. CUM rifle shelved (owner). |
-| Built in this stretch | sprite guns made 3D; BD22-style options menu and controls; doors slid by hand; Tactical Rig pouch; True Bullets drawn like BD22 (actor dots, `shotfx.zs`); dual wield (BD22's rule, per-gun on/off list, off-gun HUD ammo); Gun Cards counters (`RSQBW_MagCount` / `RSQBW_OffMagCount`); quick knife and axe as 3D (one model per MODELDEF block); quick-move flash states so the gun no longer vanishes. |
-| RSQ series | Ties pushed in rsq_ubqseries: Wheel (magazine guns), Score (M30 = SSG), Distance Grab (grenade/axe pickups), Visual Rewards (shotgun hits), LaserSight beams (`LaserSight/tools/gen_rsqbw.py`, release pk3 rebuilt). Each series mod tested alone and all together with test27: no script errors. |
-| Left to RSQ Melee | pistol whip / butt strike (owner) |
-| Blocked | stick-grenade model (needs the owner's model); voxels (no Wolfenstein voxel pack) |
+## What test28 changed
 
-## BD22 VR Reloaded (separate repo, same session)
+| Item | Change | Where |
+|---|---|---|
+| 1 | A second pickup of a gun from Brutal Wolfenstein's own spawner, or its `HasDual*` token, registers the second gun | handler.zs |
+| 2 | `+zoom` uses BWKick, `+user3` is Dual, `+user1` uses BWGrenadeX (nothing when the class `RSQGN_Handler` exists), `+reload` also reloads the off gun | handler.zs `Buttons` |
+| 3 | MG 42 and Tesla fire as held loops with one tail; Garand last shot is GARF2 alone, clip out is GARR1; every gun has Brutal Wolfenstein's pickup sound; Leichenfaust LCHLO and LCHR1; knife, axe, spear draw sounds; revolver REVR2; Panzerschreck PANR1, PANR2, PANR3; Panzerfaust PANUP; a click for alt on a gun without one; each hand fires on its own channel | weapons.zs, melee.zs, gun.zs `FireSound`, `SoundTick`, `Later` |
+| 4 | `Snd` and `NoAmmo` count down instead of stamping map time | gun.zs |
+| 5 | A magazine caught inside the seat depth seats at once through `SeatMag` | gun.zs `H_MAG` |
+| 6 | Self-hit guard; doors keep their list on a save load; fists ignore the trigger; no DecorativeTracer with True Bullets on; `QuickReload` shuts the cover, chambers with an empty reserve, refills the M30 rifle barrel; part-full magazines fade after 3 minutes; hand-drop mirror follows handedness; Panzerfaust well, PPSh drum top, MG 42 and Panzerfaust floor origins; RSQTRFIT 46 rows | rounds.zs, doors.zs, melee.zs, gun.zs, drop.zs, weapons.zs, holds.zs, RSQTRFIT.rsqbw |
+| 7 | Three options, below | gun.zs `AutoCycle`, `AutoChamber`, `direct` |
+| 8 | Tooltip panel on the main and Dual Wield pages; every row has a tip | MENUDEF.rsqbw, rsmenu.zs, language.rstips, tools/gen_tips.py |
+| 9 | The Grip choice of Grab Ammo With is removed; the off trigger grabs | gun.zs `GrabButtons` |
 
-- Release is `pk3/03_BD22_VR-Reloaded_3.0.4.3.pk3` (pushed): True Bullets back to the pre-optimisation actor version,
-  BD22's extra DecorativeTracer swapped out with True Bullets on, Bullet Dot Spacing / Bullet Dot Limit sliders.
-- Do NOT bring back 2.0.6d's VisualThinker dots or 2.0.6g's baked frames. Branch `local-6g-backup` (local only) holds
-  that experiment; leave it.
-- Owner numbering is now 3.0.4.x.
+## Options added (defaults)
 
-## Rig (copies in `tools/rig/`)
+- `rsqbw_slide_auto` Auto Slide Release, on. Replaces `rsqbw_autoslide` (off); new name so the default reaches saved
+  settings. Covers lock-back slides, StG 44 / FG 42 / AA-12, and open bolts.
+- `rsqbw_manual` Manual Bolt And Pump, off. Off: Kar98k and Trench Gun cycle themselves `rTics + 2` tics after the shot
+  (back sound and case, 12 tics, forward sound); the Kar98k stays open when empty and takes its clip with the bolt shut;
+  the MG 42 cover stays shut. On: the hand works the part while within 10 cm of it; elsewhere the gun cycles after 35 tics.
+- `rsqbw_nonstandard` Non-Standard Reloads, off. Off: Nebelwerfer and both Leichenfausts fire from the reserve with
+  Brutal Wolfenstein's reload sound and fire time.
+- `rsqbw_grabbutton` is gone.
 
-- Build: `tools/rig/build.sh out.pk3`. Run: `run.sh <name> <secs> "<console script>" <pk3>`; env `BWMOD` (the base mod),
-  `EXTRA` (more pk3s), `SHOTS=1 RES=400` (frame dumps to `rigdata/shots/<name>`).
-- `run_w99.sh` (test room), `run_bd.sh` / `run_bdp.sh` (BD22: `PRE=` voxel pack, base `brutal22test6.pk3`).
-- Tests: `allguns.py` (every gun's hand reload), `actions.py`, `ejecttest.py`, `punchtest.py`, `suite.sh` (each RSQ
-  series mod with the pack).
-- Probes: `probe/` (`bwp`, `bweq_<class> <hand>`, `bwdoor`), `countprobe/` (counts tracers / rounds / dots per tic).
-- Test room: `-warp 99 -skill 3` gives every gun plus a second of each.
+## Rig runs (2026-12-16, real parent mod, doom2.wad, logs in `/tmp/wolf_build/logs/`)
+
+- Loads with no script error or VM abort; each options page opens (`t_load28`, `menu.png`).
+- `allguns.py`: 21 guns pass on defaults; Nebelwerfer and Leichenfaust report FAIL on defaults because they no longer
+  hand-load; both pass with `rsqbw_nonstandard 1`; Kar98k, MG 42, Trench Gun pass with `rsqbw_manual 1`
+  (`allguns_test28.txt`, `allguns_test28_manual_on.txt`).
+- New against old pack, same script: `t_item1` (second gun, +user3), `t_item2` (kick, grenade, off-gun reload),
+  `t_snd` (loops, Garand, alt click), `t_kar` (five shots, empty reserve), `t_seat`, `t_count` (next map), `t_cover`,
+  `t_quick`, `t_nonstd`, `t_manual_on`, `actions_new.txt`, `t_rsqgn` (RSQ Grenade loaded).
+- Checkers: `snd_check.txt` (139 sound names resolve, none undefined or missing), `geo_after.txt`, `geo_worldmag.txt`.
+- Not run: left-handed play, doors across a save, the self-hit guard, netplay, any series mod but RSQ Grenade.
+
+## Known
+
+- With RSQ Grenade loaded `+user1` throws nothing at all: this pack stands down and RSQ Grenade reads `+user1` only
+  with BD22 VR loaded (`Grenade/zscript/rsqgn/hand.zs:769`).
+- The series' `tools/rsmenu/rstips.py` has no LOOK entry for this pack: the panel uses the default accent, no icon.
+- `tools/rig/*` still carry the old absolute paths; working copies are in `/tmp/wolf_build/` (`run.sh`, `py/`, `probe/`).
+- The sound loops need the sound system to report a playing channel: on the rig run without `-nosound` to see one start.
+
+## Regenerate
+
+`python3 tools/gen_holds.py` (after a well number changes), `python3 tools/gen_tips.py` (after a menu row or tip
+changes), `python3 tools/make_rsqtrfit.py <pk3>` (after a model changes).
 
 ## Owner's standing rules
 
-- Commit/push only when he says. No release pk3 replaced without his okay.
-- Stay out of `RS_VR_Weapons`.
-- Plain words, say what's happening, ask only real questions. Complete, tested work.
+- Commit and push only when he says. No release pk3 replaced without his okay. Stay out of `RS_VR_Weapons`.
+- Plain words, ask only real questions. Options tips: one short plain sentence, American spelling, no parentheses.
+
+## Next
+
+`NEXT.md` (off-hand poses), then work list items 10 to 18.

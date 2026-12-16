@@ -1,5 +1,5 @@
 // A loose magazine: falls, bounces, lies down. One with rounds left goes back into the reserve
-// when a player walks over it; an empty one stays a while, then fades.
+// when a player walks over it; an empty one stays a while, then fades, and so does a part-full one, later.
 
 class RSQBW_DropMag : Actor
 {
@@ -67,7 +67,8 @@ class RSQBW_DropMag : Actor
 				return;
 			}
 		}
-		if (rounds <= 0 && age > 35 * 45)
+		// an empty one after 45 seconds; one with rounds in it (nobody could take them: the reserve was full) after three minutes
+		if (age > (rounds <= 0 ? 35 * 45 : 35 * 180))
 		{
 			A_FadeOut(0.02);
 		}

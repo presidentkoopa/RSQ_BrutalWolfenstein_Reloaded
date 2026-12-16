@@ -158,14 +158,26 @@ needs the other. On test27, each series mod was run alone and all together with 
 BD22 VR Reloaded's page, with the same section names:
 
 - **Top:** VR Hands, Hand Skin Tone, HUD Ammo.
-- **Reloading:** VR Reloading, Grab Ammo With (off trigger, grip or either), Magazine From (anywhere, or low at the
-  hip), Rig Pouch Only, Shells Per Insert (1 to 4, default 2), Auto Slide Release (off).
+- **Reloading:** VR Reloading, Magazine From (anywhere, or low at the hip), Rig Pouch Only, Shells Per Insert (1 to 4,
+  default 2), Auto Slide Release (on), Manual Bolt And Pump (off), Non-Standard Reloads (off).
 - **Combat:** True Bullets, Ballistics, VR Punching, Slide Doors By Hand.
-- **Weapons:** Alt-Fires, Recoil. **Bullets:** Two-Hand Grip. **Casings:** Cases From The Port.
+- **Weapons:** Alt-Fires, Recoil, Two-Hand Grip. **Casings:** Cases From The Port.
 - **Dual Wield** page: the switch, Needs A Second Gun, and the 18 guns one by one.
 - **Test and Debug** page: Hip Pouch Depth, True Bullet Speed.
 
-Everything is on except Auto Slide Release.
+Every row shows a one-line tip in the series' tooltip panel. The manual details are off as shipped, so every gun fires
+without working a part:
+
+- **Auto Slide Release** on: a fresh magazine drops a locked-back slide, chambers a bolt that does not lock back
+  (StG 44, FG 42, AA-12) and cocks an open bolt (MP40, Thompson, PPSh-41, BAR, MG 42). Off: you work it.
+- **Manual Bolt And Pump** off: the Kar98k and the Trench Gun cycle themselves after each shot with Brutal
+  Wolfenstein's own two sounds, and the MG 42's cover stays shut. On: your hand works them while it is on the part;
+  with the hand elsewhere the gun still cycles itself a second later.
+- **Non-Standard Reloads** off: the Nebelwerfer and both Leichenfausts fire from the reserve, as Brutal Wolfenstein has
+  them. On: rockets and cells go in by hand.
+
+The series' buttons (RSQ Controls): stick down kicks (Brutal Wolfenstein's kick), grip + A is Dual, grip + stick up
+tosses Brutal Wolfenstein's grenade (nothing with RSQ Grenade loaded), grip + stick down reloads both guns.
 
 <p align="center"><img src="docs/img/divider.png" alt=""></p>
 

@@ -12,7 +12,7 @@ class RSQBW_HUD : EventHandler
 		if (!g) return;
 		double k = max(1.0, Screen.GetHeight() / 200.0);
 		String a = String.Format("%d", g.HudLoaded());
-		String b = g.Ammo1 && g.rFeed != RSQBW_Gun.F_DIRECT ? String.Format("%d", g.Ammo1.Amount) : "";
+		String b = g.Ammo1 && !g.direct ? String.Format("%d", g.Ammo1.Amount) : "";
 		double cx = x >= 0 ? x * k : Screen.GetWidth() + x * k;
 		double cy = Screen.GetHeight() - y * k;
 		Screen.DrawText(fnt, Font.CR_WHITE, cx - fnt.StringWidth(a) * k / 2, cy, a, DTA_ScaleX, k, DTA_ScaleY, k);

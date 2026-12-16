@@ -61,7 +61,7 @@ class RSQBW_Knife : RSQBW_Melee
 	{
 		RigAmmo('BWKnifeAndMelee', 'None', 'None', 'RQKN', 0);
 		rFeed = F_DIRECT; rAuto = true; rTics = 10;
-		rHit = 'KnifeAttack'; rBlade = (0.2, 0, 0); rSwing = 2.2; sSwing = "Knife/Swing";
+		rHit = 'KnifeAttack'; rBlade = (0.2, 0, 0); rSwing = 2.2; sSwing = "Knife/Swing"; sDraw = "AxePickUp";
 		rKick = 0;
 	}
 	override bool CanShoot() { return true; }
@@ -69,12 +69,12 @@ class RSQBW_Knife : RSQBW_Melee
 
 class RSQBW_Axe : RSQBW_Melee
 {
-	Default { Weapon.SlotNumber 1; Weapon.SelectionOrder 3100; Tag "Axe"; }
+	Default { Inventory.PickupSound "AXEDRAW"; Weapon.SlotNumber 1; Weapon.SelectionOrder 3100; Tag "Axe"; }
 	override void SetupRig()
 	{
 		RigAmmo('BWAxe2', 'None', 'None', 'RQAX', 0);
 		rFeed = F_DIRECT; rAuto = true; rTics = 14;
-		rHit = 'AxeAttack'; rBlade = (0.30, 0, 0.11); rSwing = 2.5; sSwing = "weapons/gswing";
+		rHit = 'AxeAttack'; rBlade = (0.30, 0, 0.11); rSwing = 2.5; sSwing = "weapons/gswing"; sDraw = "AXEDRAW";
 		rKick = 0;
 	}
 	override bool CanShoot() { return true; }
@@ -82,12 +82,12 @@ class RSQBW_Axe : RSQBW_Melee
 
 class RSQBW_Spear : RSQBW_Melee
 {
-	Default { Weapon.SlotNumber 1; Weapon.SelectionOrder 3200; Tag "Spear of Destiny"; }
+	Default { Inventory.PickupSound "p_spear"; Weapon.SlotNumber 1; Weapon.SelectionOrder 3200; Tag "Spear of Destiny"; }
 	override void SetupRig()
 	{
 		RigAmmo('BWSOD', 'SpearAmmo', 'None', 'RQSD', 0);
 		rFeed = F_DIRECT; rAuto = true; rTics = 12;
-		rHit = 'SoDMelee'; rBlade = (1.1, 0, 0); rSwing = 2.0; sSwing = "weapons/gswing";
+		rHit = 'SoDMelee'; rBlade = (1.1, 0, 0); rSwing = 2.0; sSwing = "weapons/gswing"; sDraw = "SPEARUP";
 		rKick = 0;
 	}
 	override bool CanShoot() { return true; }
@@ -102,9 +102,9 @@ class RSQBW_Fists : RSQBW_Melee
 	{
 		RigAmmo('None', 'None', 'None', 'RQFS', 0);
 		rFeed = F_DIRECT; rAuto = true; rTics = 12;
-		rHit = 'MeleeStrike2'; rBlade = (0.02, 0.014, -0.043); rSwing = 2.5; rJab = true; sSwing = "fstatk";	// the knuckles; 2.5 m/s as BD22 VR
+		rHit = 'MeleeStrike2'; rBlade = (0.02, 0.014, -0.043); rSwing = 2.5; rJab = true; sSwing = "fstatk"; rNoTrigger = true;	// the knuckles; 2.5 m/s as BD22 VR
 		rKick = 0;
 	}
-	// swing to punch: the trigger throws no canned punch (BD22 VR's "No Trigger Punch")
+	// swing to punch: the trigger throws no canned punch (BD22 VR's "No Trigger Punch") and makes no sound (rNoTrigger)
 	override bool CanShoot() { return false; }
 }

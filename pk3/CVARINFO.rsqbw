@@ -1,6 +1,5 @@
 // RS Brutal Wolf VR Weapons
 user bool  rsqbw_vrreload = true;		// off: the reload button does the whole reload
-user int   rsqbw_grabbutton = 0;		// 0 trigger, 1 grip, 2 either
 user int   rsqbw_pouch = 0;			// 0 anywhere, 1 low (hip)
 user bool  rsqbw_rig_pouch = true;		// with RSQ Tactical Rig: ammo only from the rig's pouch (as BD22 VR)
 user float rsqbw_pouchdrop = 0.35;		// hip pouch: metres below the eyes
@@ -12,14 +11,17 @@ server bool sv_rsqbw_replace = true;
 user int rsqbw_shells = 2;
 
 user bool  rsqbw_hands = true;			// the VR hands are drawn
-user bool  rsqbw_autoslide = false;		// a locked-back slide or bolt drops by itself on a fresh magazine
+// The manual details, all optional (owner 2026-12-16): as shipped, a new player can fire every gun without working a part.
+user bool  rsqbw_slide_auto = true;		// Auto Slide Release: with a fresh magazine in, a locked-back slide drops, a bolt that does not lock back chambers, an open bolt is cocked (was rsqbw_autoslide, off: renamed so the new default reaches saved settings)
+user bool  rsqbw_manual = false;		// Manual Bolt And Pump: on, the hand works the bolt, the pump and the MG 42's cover while it is on them; off, or hand elsewhere, the gun cycles itself
+user bool  rsqbw_nonstandard = false;	// Non-Standard Reloads: on, the Nebelwerfer and the Leichenfaust are loaded by hand; off, they fire from the reserve as Brutal Wolfenstein has them
 user bool  rsqbw_punch = true;			// VR punching: a fast swing of a free hand or of the fists hits
 user bool  rsqbw_eject = true;			// VR: empty cases leave from each gun's own ejection port
 server bool sv_rsqbw_true_bullets = true;	// hitscans of the RSQBW guns fly as real rounds (rounds.zs)
 server float sv_rsqbw_round_speed = 80.0;	// map units a tic (BD22 VR Weapons' default)
 user int   rsqbw_hand_tone = 0;			// 0 as drawn, 1..17 (BD22 VR Weapons' tones)
 server int sv_rsqbw_ballistics = 1;		// enhanced impacts and projectile trails: 0 off, 1 Low, 2 Max (server: they use playsim random)
-user bool  rsqbw_altfire = true;		// the secondary trigger: fire selectors, the BAR's rates, both barrels, slam fire
+user bool  rsqbw_altfire = true;		// the secondary trigger: fire selectors, the M30's rifle barrel and both barrels, the Kar98k's rifle grenade, slam fire
 user bool  rsqbw_dual = true;			// the Dual Wield key puts a second copy of the gun in the off hand
 server bool sv_rsqbw_dual_second = true;	// dual wield needs a second gun: picking up one you already carry gives it (off: the pair is free)
 user bool  rsqbw_doors = true;			// slide a door by hand: free off hand on the door, hold grab, move along it

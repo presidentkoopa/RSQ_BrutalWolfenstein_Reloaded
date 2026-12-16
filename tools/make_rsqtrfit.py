@@ -14,6 +14,9 @@ with open(tmp, 'w') as f:
     for cls, s in spr.items():
         if cls not in skip: f.write('PD %s %sF0 5\n' % (cls, s))
     for off, base in dual: f.write('PD %s %sF0 5\n' % (off, spr['RSQBW_' + base]))
+    # the guns that are another gun's model recoloured, or its twin (weapons.zs): their own class, that gun's sprite
+    for cls, base in (('RSQBW_GoldenP08', 'RSQBW_LugerP08'), ('RSQBW_BlueMP40', 'RSQBW_MP40'), ('RSQBW_Leichenfaust1943', 'RSQBW_Leichenfaust')):
+        f.write('PD %s %sF0 5\n' % (cls, spr[base]))
 subprocess.run([sys.executable, MEASURE, '--dump', tmp, '--out', raw, pk3], check=True)
 rows = [l for l in open(raw).read().split('\n') if l and not l.startswith('//')]
 # The tool guesses which end is the muzzle and which way the gun tilts from its shape (wrong for the Luger, and it reads a
