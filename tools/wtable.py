@@ -26,7 +26,7 @@ W = {
  'gatling': ('RSQBW_Gatling', 'RQGT', {'D': 'barrels'}),
  'panzerfaust': ('RSQBW_Panzerfaust', 'RQPF', {'B': 'warhead'}),
  'panzerschreck': ('RSQBW_Panzerschreck', 'RQPS', {'B': 'rocket'}),
- 'flammenwerfer': ('RSQBW_Flammenwerfer', 'RQFL', {}),
+ 'flammenwerfer': ('RSQBW_Flammenwerfer', 'RQFL', {'B': 'tank'}),	# the fuel cell (2026-12-17)
  'teslagewehr': ('RSQBW_Tesla', 'RQTE', {'B': 'battery'}),
  'nebelwerfer': ('RSQBW_Nebelwerfer', 'RQNB', {'D': 'rockets', 'E': 'round'}),
  'leichenfaust': ('RSQBW_Leichenfaust', 'RQLF', {'B': 'cell'}),
@@ -41,6 +41,6 @@ HOLD = {
  'mp40': 'D', 'thompsonm1a1': 'D', 'stg44': 'A', 'fg42': 'H', 'bar': 'H', 'g43': 'H', 'aa12': 'A',
  'colt1911': 'B', 'waltherp38': 'B', 'lugerp08': 'B',
  'ppsh41': 'E', 'mg42': 'Q', 'teslagewehr': 'H', 'm1garand': 'X',
- 'panzerfaust': 'D', 'panzerschreck': 'D', 'leichenfaust': 'H', 'nebelwerfer': 'T',
+ 'panzerfaust': 'D', 'panzerschreck': 'D', 'leichenfaust': 'H', 'nebelwerfer': 'T', 'flammenwerfer': 'H',
  'trenchgun': 'X', 'auto5': 'X', 'm30': 'X', 'revolver357': 'W', 'kar98k': 'W',
 }

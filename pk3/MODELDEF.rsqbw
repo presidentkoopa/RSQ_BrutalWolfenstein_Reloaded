@@ -1221,10 +1221,40 @@ Model RSQBW_Flammenwerfer
 Model RSQBW_Flammenwerfer
 {
 	Path "models/rs_bw/flammenwerfer"
+	Model 0 "tank.obj"
+	Scale -100 100 100
+	Offset 0 -30 -5
+	FrameIndex RQFL B 0 0
+}
+
+Model RSQBW_Flammenwerfer
+{
+	Path "models/rs_bw/flammenwerfer"
 	Model 0 "body.obj"
+	Model 1 "tank.obj"
 	Scale 34 34 28.33
 	USEACTORPITCH
 	FrameIndex RQFL F 0 0
+	FrameIndex RQFL F 1 0
+}
+
+Model RSQ_Hands
+{
+	Path "models/rs_bw/flammenwerfer"
+	Model 0 "tank_h.obj"
+	Scale -100 100 100
+	Offset 0 -30 -5
+	FrameIndex RQFL B 0 0
+}
+
+Model RSQBW_DropMag
+{
+	Path "models/rs_bw/flammenwerfer"
+	Model 0 "tank_w.obj"
+	Scale 34 34 28.33
+	USEACTORPITCH
+	USEACTORROLL
+	FrameIndex RQFL B 0 0
 }
 
 // teslagewehr

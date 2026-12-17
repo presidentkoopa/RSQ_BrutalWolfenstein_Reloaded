@@ -28,6 +28,7 @@ extend class RSQBW_Gun
 		if (s == 'RQMG') { rHoldFrame = 16; rHeldTop = (0.0113, 0.0845, -0.0066); rHeldAxis = (0.0000, 1.0000, 0.0000); rHeldGrip = (0.0116, 0.0583, -0.0066); rMagMouth = 0.1051; rMagSeat = 0.0420; return; }	// mg42
 		if (s == 'RQPF') { rHoldFrame = 3; rHeldTop = (0.0063, 0.0400, 0.1728); rHeldAxis = (-0.0012, 0.0015, 1.0000); rHeldGrip = (-0.0052, 0.0391, -0.0450); rMagMouth = 0.2024; rMagSeat = 0.0810; return; }	// panzerfaust
 		if (s == 'RQPS') { rHoldFrame = 3; rHeldTop = (-0.0057, 0.0396, 0.3140); rHeldAxis = (-0.0012, 0.0015, 1.0000); rHeldGrip = (-0.0052, 0.0391, -0.0450); rMagMouth = 0.5500; rMagSeat = 0.2200; return; }	// panzerschreck
+		if (s == 'RQFL') { rHoldFrame = 7; rHeldTop = (0.0047, 0.0393, -0.0599); rHeldAxis = (0.0927, 0.0028, -0.9957); rHeldGrip = (0.0034, 0.0395, -0.0432); rMagMouth = 0.0770; rMagSeat = 0.0308; return; }	// flammenwerfer
 		if (s == 'RQTE') { rHoldFrame = 7; rHeldTop = (0.0043, 0.0396, -0.0558); rHeldAxis = (0.0927, 0.0028, -0.9957); rHeldGrip = (0.0034, 0.0395, -0.0432); rMagMouth = 0.0638; rMagSeat = 0.0255; return; }	// teslagewehr
 		if (s == 'RQNB') { rHoldFrame = 19; rHeldTop = (-0.0165, 0.0411, -0.0509); rHeldAxis = (-0.2397, 0.0490, -0.9696); rHeldGrip = (-0.0148, 0.0408, -0.0440); rMagMouth = 0.0000; rMagSeat = 0.0000; return; }	// nebelwerfer
 		if (s == 'RQLF') { rHoldFrame = 7; rHeldTop = (0.0043, 0.0396, -0.0558); rHeldAxis = (0.0927, 0.0028, -0.9957); rHeldGrip = (0.0034, 0.0395, -0.0432); rMagMouth = 0.0480; rMagSeat = 0.0192; return; }	// leichenfaust

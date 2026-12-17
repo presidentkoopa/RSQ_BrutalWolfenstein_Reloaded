@@ -355,8 +355,11 @@ class RSQBW_Flammenwerfer : RSQBW_Gun
 	Default { Inventory.PickupSound "FUELPCK"; Weapon.SlotNumber 8; Weapon.SelectionOrder 2700; Inventory.PickupMessage "Picked up a Flammenwerfer (SLOT 8)"; Tag "Flammenwerfer"; }
 	override void SetupRig()
 	{
-		RigAmmo('BWFM', 'FlammenReserve', 'None', 'RQFL', 0);
-		rFeed = F_DIRECT;
+		// 2026-12-17 (owner's charter: every gun with ammo has moving parts and a hand reload): the fuel cell on the lance's
+		// rear, 100 loads, lifted off and set back down into its cradle by hand (cut from the body: tools/islands.py, island 4)
+		RigAmmo('BWFM', 'FlammenReserve', 'None', 'RQFL', 100);
+		RigMag((0.099, 0.012, 0.096), (0, 0, -1), 0.06, (0.099, 0.012, 0.14), (0.099, 0.012, 0.096));	// fuel cell, down into its cradle
+		RigSounds("TESR1", "FUELPCK", "TESR1", "FUELPCK", "FUELPCK");
 		RigMissile("FLAMEF1", 'FlamethrowerMissile', 4, true);
 		rKick = 0.004;
 		sDraw = "FLAMEUP"; rFireLoops = true; sFireStop = "FLAMEF2"; sIdle = "FLAMELO";	// as Brutal Wolfenstein's own gun plays them (tools/sounds/check.py)

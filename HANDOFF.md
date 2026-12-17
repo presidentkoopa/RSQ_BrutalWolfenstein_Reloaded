@@ -1,14 +1,16 @@
 # RSQ Brutal Wolf VR: handoff (2026-12-17)
 
 ## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
-- Hand reloads that failed on the rig (robot, before the no-rig order): Panzerschreck in both hands; StG 44, FG 42,
-  Tesla and Kar98k in one hand each. MG 42, Nebelwerfer and Leichenfaust were never run. Logs /tmp/agB/runs/ (gone with
-  the container if it was reset).
-- No moving parts / no hand reload yet (owner's charter 2026-12-17: every gun with ammo gets both): Panzerfaust,
-  Panzerschreck, Flammenwerfer, Tesla Gewehr, Leichenfaust. Melee (knife, axe, spear, fists) does not reload (owner).
-- tools/cubetwin.py is Vanilla+'s newer copy (b4b048b: greedy meshing, animated twins carry every frame). The committed
-  twins were not regenerated: greedy meshing saves about 1% here, and BW's frame-animated models (boot, grenade, fist,
-  under models/rs_bw/bd, skipped in tools/gunlook/config.json) have no Lego twins yet. Add them with the frames.
+- MG 42, Nebelwerfer and Leichenfaust hand reloads were never run on the rig.
+- test30 (2026-12-17, delivered, not loaded in the engine): Flammenwerfer fuel-cell reload (island 4 of its body cut to
+  tank.obj with tools/islands.py and compacted; wtable B 'tank', hold H, FLIP; RigMag down into the cradle, cap 100,
+  sounds TESR1 / FUELPCK; gen_holds.py, gen_modeldef.py rerun). Every gun with ammo now reloads by hand (Panzerfaust,
+  Panzerschreck, Tesla, Leichenfaust, Nebelwerfer already did). Lego twins for the boot, fists and grenade (cubetwin
+  config: bd no longer skipped, cm_per_unit Boot 1.0, FIST 0.9, Grenade 0.625: Doom units, not metres; all frames,
+  under the cap). Packed with models LZMA (pk3/ -> 123.6 MB).
+- Rig log re-read (/tmp/agB/runs/bw_gunlook.log): StG 44 and Tesla DID load (the robot missed its "seated" line); the
+  Kar98k "fail" started part-loaded (robot set-up). Open: Panzerschreck in both hands (the rocket's mouth is about 60 cm
+  behind the grip: the robot never reaches it; a person may), FG 42 left-handed ("nothing to grab" from the pouch).
 - Work list items 10 to 18 (/home/claude/reads/WOLF_READ.md section H) are open.
 - Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
   for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
