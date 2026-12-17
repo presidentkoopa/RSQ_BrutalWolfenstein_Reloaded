@@ -44,3 +44,6 @@ Quick-move models (MODELDEF.quickmoves: boot, closed fist, grenade hand): BD22 V
 
 Nebelwerfer model: "Launcher-X" by Vijaysarathi (vjprojects2020), Sketchfab, CC-BY 4.0.
 Leichenfaust model: "energy gun prototype (project c0r3)" by AbyssIktyjjjrthbhvrtggfgvb, Sketchfab, CC-BY 4.0.
+
+Stick grenade (the quick toss): "Stickbomb" by henskelion, CC-BY 4.0,
+https://sketchfab.com/3d-models/stickbomb-2f78289407cc46dc863aec27e5e81aac

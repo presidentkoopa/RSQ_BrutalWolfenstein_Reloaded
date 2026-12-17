@@ -46,7 +46,7 @@
   "rs_bw/mp40blue": "PK3:Sprites/Weapons/Joke Weapons/BLUEMP40/BP40Y0.png",
   "bd/Boot": "/home/claude/rsq_brutalwolfenstein_reloaded/pk3/models/rs_bw/bd/Boot/Boot.png",
   "bd/FIST": "/home/claude/rsq_brutalwolfenstein_reloaded/pk3/models/rs_bw/bd/FIST/fist.png",
-  "bd/Grenade": "/home/claude/rsq_brutalwolfenstein_reloaded/pk3/models/rs_bw/bd/Grenade/nade.png"
+  "bd/Grenade": "/home/claude/rsq_brutalwolfenstein_reloaded/pk3/models/rs_bw/bd/Grenade/stick.png"
  },
  "cm_per_unit": {
   "*": 100.0,

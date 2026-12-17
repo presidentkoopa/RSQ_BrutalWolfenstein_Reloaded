@@ -64,8 +64,8 @@ Model RSQBWC_BWFlip
 Model RSQBWC_BWGrenadeX
 {
 	Path "models/rs_bw_cube/bd/Grenade"
-	Model 0 "nade.md3"
-	Skin 0 "nade_cube.png"
+	Model 0 "stick.md3"	// 2026-12-17: a stick grenade on the frag's throw (tools/make_stickbomb.py)
+	Skin 0 "stick_cube.png"
 	Scale -1.0 1.0 1.0
 	Offset 0.0 0.0 0.0
 	NoInterpolation

@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/img/title.gif" alt="Brutal Wolf VR"></h1>
 
 <p align="center"><b>Brutal Wolfenstein in VR, with every gun in your hands and every magazine in the other.</b><br>
-<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test32 · QuestZDoom 17.3</sub></p>
+<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test33 · QuestZDoom 17.3</sub></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by agentic **Claude**.
 
@@ -221,6 +221,7 @@ for its VR gun by name, at run time. **4,028 lines of ZScript** in `pk3/zscript/
 
 <a name="progress"></a><img src="docs/img/h2_progress.gif" alt="Progress">
 
+- **test33 (2026-12-17):** the quick toss throws a stick grenade ("Stickbomb" by henskelion, CC-BY 4.0), in both looks.
 - **test32 (2026-12-17):** True Bullets: Bullet Dot Spacing and Bullet Dot Limit rows (BD22 VR's), sparks last one second.
   Timed Button Reload (on): the reload button's reload takes a real reload's time. Swings and punches read the hands where
   they really are (no false swings while running). The Spear of Destiny's trigger fires its stream of spear projectiles

@@ -22,6 +22,9 @@
   punch (berserk MeleeStrike1Smash x2), axe AltAxeAttack at 0 / +-20 (berserk x2); Spear trigger = SOD.dec Fire
   (SpearProjectile, one SpearAmmo each, UNMLOP loop on CHAN_7, six then 30 tics, UNMSTO), thrust with no ammo.
   #18 owner: no CUM rifle: BWCUM out of KEYCONF slot 3.
+- test33: the quick toss (BWGrenadeX) draws a stick grenade: tools/make_stickbomb.py lays the owner's stickbomb.glb
+  (tools/src_models, CC-BY henskelion, credited) on the frag's 27-frame throw, frame by frame; Lego twin made. Owner:
+  "just plug the gap for now".
 - Owner 2026-12-17: no posed hands for now; all meshes and Lego models stay as they are (#15, #16 closed). #17: a Lego
   stick grenade (our CubeKit way, from Brutal Wolfenstein's own grenade art) to be used in the mesh set too; scopes and
   flash / backblast still open.
