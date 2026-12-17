@@ -25,7 +25,7 @@ extend class RSQBW_Gun
 		if (s == 'RQG4') { rHoldFrame = 7; rHeldTop = (-0.0028, 0.0393, 0.0211); rHeldAxis = (-0.0927, -0.0028, 0.9957); rHeldGrip = (0.0034, 0.0395, -0.0432); rMagMouth = 0.0400; rMagSeat = 0.0160; return; }	// g43
 		if (s == 'RQGA') { rHoldFrame = 23; rHeldTop = (0.0056, 0.0289, -0.0378); rHeldAxis = (-0.5397, 0.0133, -0.8418); rHeldGrip = (0.0056, 0.0288, -0.0384); rMagMouth = 0.0547; rMagSeat = 0.0219; return; }	// m1garand
 		if (s == 'RQKA') { rHoldFrame = 22; rHeldTop = (0.0045, 0.0316, -0.0356); rHeldAxis = (-0.5562, 0.0094, -0.8310); rHeldGrip = (0.0045, 0.0316, -0.0356); rMagMouth = 0.0000; rMagSeat = 0.0000; return; }	// kar98k
-		if (s == 'RQMG') { rHoldFrame = 16; rHeldTop = (0.0113, 0.0845, -0.0066); rHeldAxis = (0.0000, 1.0000, 0.0000); rHeldGrip = (0.0116, 0.0583, -0.0066); rMagMouth = 0.1051; rMagSeat = 0.0420; return; }	// mg42
+		if (s == 'RQMG') { rHoldFrame = 9; rHeldTop = (-0.0045, 0.0730, 0.0051); rHeldAxis = (0.0000, 1.0000, 0.0000); rHeldGrip = (-0.0042, 0.0467, 0.0052); rMagMouth = 0.1051; rMagSeat = 0.0420; return; }	// mg42
 		if (s == 'RQPF') { rHoldFrame = 3; rHeldTop = (0.0063, 0.0400, 0.1728); rHeldAxis = (-0.0012, 0.0015, 1.0000); rHeldGrip = (-0.0052, 0.0391, -0.0450); rMagMouth = 0.2024; rMagSeat = 0.0810; return; }	// panzerfaust
 		if (s == 'RQPS') { rHoldFrame = 3; rHeldTop = (-0.0057, 0.0396, 0.3140); rHeldAxis = (-0.0012, 0.0015, 1.0000); rHeldGrip = (-0.0052, 0.0391, -0.0450); rMagMouth = 0.5500; rMagSeat = 0.2200; return; }	// panzerschreck
 		if (s == 'RQFL') { rHoldFrame = 7; rHeldTop = (0.0047, 0.0393, -0.0599); rHeldAxis = (0.0927, 0.0028, -0.9957); rHeldGrip = (0.0034, 0.0395, -0.0432); rMagMouth = 0.0770; rMagSeat = 0.0308; return; }	// flammenwerfer

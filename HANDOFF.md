@@ -11,7 +11,11 @@
 - Rig log re-read (/tmp/agB/runs/bw_gunlook.log): StG 44 and Tesla DID load (the robot missed its "seated" line); the
   Kar98k "fail" started part-loaded (robot set-up). Open: Panzerschreck in both hands (the rocket's mouth is about 60 cm
   behind the grip: the robot never reaches it; a person may), FG 42 left-handed ("nothing to grab" from the pouch).
-- Work list items 10 to 18 (/home/claude/reads/WOLF_READ.md section H) are open.
+- test31: work list #14 in part: the MG 42 belt box takes BD22's MG 42 hold (J). The rocket hold (I) was tried for the
+  Panzerfaust and Panzerschreck and NOT kept: it holds the rocket crosswise and puts the hands further apart (Panzerschreck
+  60 cm at the seat, 98 when caught, against 52 and 92 with D); the Panzerfaust passes the rig with D.
+- Work list items 10 to 13 and 15 to 18 (/home/claude/reads/WOLF_READ.md section H) are open; 15 to 18 need the owner
+  (posed hands, his eye on lighter meshes, a stick-grenade model and a scope style, the CUM rifle decision).
 - Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
   for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
 

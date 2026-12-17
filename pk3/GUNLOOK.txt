@@ -1,3 +1,9 @@
-bd/FIST                            fistclosed.md3     faces   6086 colours  714  q 0.222  part boxes within 3.40 cubes
-worst part box difference: 3.40 cubes
+mg42                               belt.obj           faces   6334 colours   67  q 0.002  part boxes within 0.96 cubes
+mg42                               belt_h.obj         faces   6258 colours   67  q 0.002  part boxes within 0.96 cubes
+mg42                               belt_hl.obj        faces   6283 colours   65  q 0.002  part boxes within 0.96 cubes
+mg42                               belt_w.obj         faces   6267 colours   67  q 0.002  part boxes within 1.00 cubes
+mg42                               body.obj           faces  35962 colours   77  q 0.002  part boxes within 0.71 cubes
+mg42                               cover.obj          faces    504 colours    6  q 0.002  part boxes within 0.98 cubes
+mg42                               handle.obj         faces   2084 colours   42  q 0.002  part boxes within 0.88 cubes
+worst part box difference: 1.00 cubes
 twin classes: 57

@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/img/title.gif" alt="Brutal Wolf VR"></h1>
 
 <p align="center"><b>Brutal Wolfenstein in VR, with every gun in your hands and every magazine in the other.</b><br>
-<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test30 · QuestZDoom 17.3</sub></p>
+<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test31 · QuestZDoom 17.3</sub></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by agentic **Claude**.
 
@@ -221,6 +221,7 @@ for its VR gun by name, at run time. **4,028 lines of ZScript** in `pk3/zscript/
 
 <a name="progress"></a><img src="docs/img/h2_progress.gif" alt="Progress">
 
+- **test31 (2026-12-17):** the MG 42's belt box sits in your off hand in BD22 VR's own MG 42 hold.
 - **test30 (2026-12-17):** the Flammenwerfer reloads by hand: lift the fuel cell off the lance's rear and set a new one
   down into its cradle (100 loads). In the cube look the kick's boot, the fists and the grenade are cubes too, and they
   animate.

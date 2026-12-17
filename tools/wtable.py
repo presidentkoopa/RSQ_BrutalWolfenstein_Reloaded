@@ -40,7 +40,7 @@ W = {
 HOLD = {
  'mp40': 'D', 'thompsonm1a1': 'D', 'stg44': 'A', 'fg42': 'H', 'bar': 'H', 'g43': 'H', 'aa12': 'A',
  'colt1911': 'B', 'waltherp38': 'B', 'lugerp08': 'B',
- 'ppsh41': 'E', 'mg42': 'Q', 'teslagewehr': 'H', 'm1garand': 'X',
+ 'ppsh41': 'E', 'mg42': 'J', 'teslagewehr': 'H', 'm1garand': 'X',
  'panzerfaust': 'D', 'panzerschreck': 'D', 'leichenfaust': 'H', 'nebelwerfer': 'T', 'flammenwerfer': 'H',
  'trenchgun': 'X', 'auto5': 'X', 'm30': 'X', 'revolver357': 'W', 'kar98k': 'W',
 }
