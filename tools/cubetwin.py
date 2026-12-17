@@ -16,7 +16,7 @@ config: tree (an unpacked pk3), models ("models/rsvp/"), cube ("models/rsvp_cube
 modeldefs (glob), palettes {folder suffix: png path | "PLAYPAL:<png>"}, cm_per_unit {folder suffix: n, "*": n},
 cube_mm (2.0), clear_skins ["rsvp_clear.png"], zscript ("zscript/rsvpc/gunlook.zs"), handler ("RSVPC_GunLook"),
 out_modeldef ("MODELDEF.rsvpcube")."""
-import os, sys, re, json, glob, math
+import os, sys, re, json, glob, math, struct
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ sys.path[:0] = ['/home/claude/presidentkoopa/rsq_brutaldoom_reloaded/tools/rsm_n
 import md3io, forge, forge_sprite
 from meshcube import Palette, _lab
 forge.NOISE = 0.0
+BUDGET = 1500000		# vertex records per animated twin (GNRC/WoS gunlook.py; owner: keep the cap)
 
 
 _W = {}
@@ -107,7 +108,7 @@ def cubify(tree, folder, md3name, blks, pal, q):
     models = []
     for si, s in enumerate(m['surfs']):
         model = forge.Model('%s_%d' % (md3name, si)); models.append(model)
-        V = np.asarray(s['xyz'][0], float); ST = np.asarray(s['st'], float); grid = {}
+        V = np.asarray(s['xyz'][rest_of(s)], float); ST = np.asarray(s['st'], float); grid = {}
         for tri in np.asarray(s['tris']):
             P = V[tri]; U = ST[tri]
             e = max(np.linalg.norm(P[1] - P[0]), np.linalg.norm(P[2] - P[0]), np.linalg.norm(P[2] - P[1]))
@@ -182,7 +183,7 @@ def cubify_obj(tree, folder, name, pal, q):
 
 
 def write_obj(models, used_v, q, out_obj, skin_name):
-    F = [f for mm in models for f in mm.faces()]; k = 4.0 * q
+    F = greedy_parts([f for mm in models for f in mm.faces()]); k = 4.0 * q
     pal = sorted(set(tuple(int(c) for c in f[3]) for f in F)) or [(128, 128, 128)]; idx = {c: i for i, c in enumerate(pal)}
     per = 64; W = per * 4; H = max(4, 4 * ((len(pal) + per - 1) // per)); tex = Image.new('RGB', (W, H))
     for c, i in idx.items():
@@ -216,36 +217,134 @@ def enc(n):
     return np.int16(np.uint16((lng << 8) | lat).view(np.int16))
 
 
-def write(model, orig, q, out_md3, skin_name):
-    """the twin, in the original's units (a quarter cube is q of them) and surface order; its palette skin beside it"""
-    F = [f for mm in model for f in mm.faces()]; k = 4.0 * q		# forge faces are in main cubes: 4 quarters
+def greedy_parts(F):
+    """Greedy meshing (GNRC's gunlook.py greedy, per part): on each plane, the faces of one colour and one part merged into
+    as few rectangles as cover them. Same look, far fewer faces. Returns (part, corners, dir, rgb)."""
+    groups = {}
+    for part, corners, d, rgb in F:
+        C = np.round(np.array(corners) * 4).astype(int); ax = int(np.argmax(np.abs(d))); sg = 1 if d[ax] > 0 else -1
+        u, v = [i for i in range(3) if i != ax]
+        lo = C.min(0); hi = C.max(0)
+        g = groups.setdefault((part, ax, sg, int(C[0][ax]), tuple(int(x) for x in rgb)), set())
+        for a in range(lo[u], hi[u]):
+            for b in range(lo[v], hi[v]): g.add((a, b))
+    out = []
+    for (part, ax, sg, w, rgb), cells in groups.items():
+        u, v = [i for i in range(3) if i != ax]
+        left = set(cells)
+        for (a, b) in sorted(cells):
+            if (a, b) not in left: continue
+            b1 = b
+            while (a, b1 + 1) in left: b1 += 1
+            a1 = a
+            while all((a1 + 1, y) in left for y in range(b, b1 + 1)): a1 += 1
+            for x in range(a, a1 + 1):
+                for y in range(b, b1 + 1): left.discard((x, y))
+            def P(x, y):
+                q = [0, 0, 0]; q[ax] = w; q[u] = x; q[v] = y; return np.array(q, float) / 4.0
+            d = [0, 0, 0]; d[ax] = sg
+            out.append((part, [P(a, b), P(a1 + 1, b), P(a1 + 1, b1 + 1), P(a, b1 + 1)], tuple(d), rgb))
+    return out
+
+
+def rest_of(s):
+    """the frame a part is laid out in: the one where it is largest (an animated part may be collapsed to a point, hidden,
+    in frame 0)"""
+    return int(np.argmax([np.ptp(np.asarray(x, float), 0).max() for x in s['xyz']]))
+
+
+def affine(A, B):
+    """the 3x3 move and slide (rotation, and any scale a part uses to hide) that best takes points A to points B"""
+    M = np.linalg.lstsq(np.c_[A, np.ones(len(A))], B, rcond=None)[0]
+    return M[:3].T, M[3]
+
+
+def kabsch(A, B):
+    ca, cb = A.mean(0), B.mean(0); H = (A - ca).T @ (B - cb); U, S, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(Vt.T @ U.T)); R = Vt.T @ np.diag([1, 1, d]) @ U.T
+    return R, cb - R @ ca
+
+
+def write_frames_md3(path, orig, surfs):
+    """an MD3 with every frame of the original (its frames' names and origins, its tags): surfs' xyz (F, V, 3), nrm (F, V)"""
+    nF = len(orig['frames']); frames = b''
+    for f in range(nF):
+        allv = np.concatenate([s['xyz'][f] for s in surfs]); mn = allv.min(0); mx = allv.max(0)
+        fr = orig['frames'][f]; org = fr['origin']; rad = float(np.linalg.norm(allv - np.array(org), axis=1).max())
+        frames += struct.pack('<3f3f3ff16s', *mn, *mx, *org, rad, fr['name'][:16])
+    tags = orig.get('tagbytes', b'')
+    blobs = []
+    for s in surfs:
+        V = s['xyz'].shape[1]; T = len(s['tris']); sh = s['shader'].ljust(68, b'\0')[:68]
+        oTri = 108; oSh = oTri + T * 12; oST = oSh + 68; oXyz = oST + V * 8; oEndS = oXyz + nF * V * 8
+        qv = np.round(np.asarray(s['xyz']) * 64.0)
+        if np.abs(qv).max() >= 32767: raise SystemExit('%s: outside the MD3 range' % path)
+        raw = np.zeros((nF, V, 4), dtype='<i2'); raw[:, :, :3] = qv.astype('<i2'); raw[:, :, 3] = s['nrm']
+        bb = struct.pack('<4s64s' + 'i' * 10, b'IDP3', s['name'].ljust(64, b'\0')[:64], 0, nF, 1, V, T, oTri, oSh, oST, oXyz, oEndS)
+        bb += np.asarray(s['tris'], dtype='<i4').tobytes() + sh + np.asarray(s['st'], dtype='<f4').tobytes() + raw.tobytes()
+        blobs.append(bb)
+    nT = orig.get('nT', 0) if tags else 0
+    oF2 = 108; oT2 = oF2 + len(frames); oS2 = oT2 + len(tags); body = b''.join(blobs); oE2 = oS2 + len(body)
+    h = struct.pack('<4si64s' + 'i' * 9, b'IDP3', 15, os.path.basename(path)[:-4].encode().ljust(64, b'\0')[:64], 0, nF, nT, len(surfs), 0, oF2, oT2, oS2, oE2)
+    open(path, 'wb').write(h + frames + tags + body)
+
+
+def write(model, orig, q, out_md3, skin_name, orig_path=None):
+    """the twin, in the original's units (a quarter cube is q of them) and surface order; its palette skin beside it. An
+    animated original (more than one frame) gets every frame: each part's cubes follow that part's own rigid move, frame by
+    frame (a fit of the part's own vertices from its largest frame, scale included, since a part hides by shrinking to a
+    point; the largest misfit is reported)."""
+    F = greedy_parts([f for mm in model for f in mm.faces()]); k = 4.0 * q		# forge faces are in main cubes: 4 quarters
     pal = sorted(set(tuple(int(c) for c in f[3]) for f in F)) or [(128, 128, 128)]; idx = {c: i for i, c in enumerate(pal)}
     per = 64; W = per * 4; H = max(4, 4 * ((len(pal) + per - 1) // per)); tex = Image.new('RGB', (W, H))
     for c, i in idx.items():
         for dy in range(4):
             for dx in range(4): tex.putpixel(((i % per) * 4 + dx, (i // per) * 4 + dy), c)
     tex.save(os.path.join(os.path.dirname(out_md3), skin_name))
-    surfs = []; boxes = {}
+    nF = len(orig['frames']); animated = nF > 1
+    surfs = []; boxes = {}; misfit = 0.0
     for si, s0 in enumerate(orig['surfs']):
-        xyz = []; st = []; nrm = []; tris = []
+        xyz = []; st = []; dirs = []; tris = []
         for part, corners, d, rgb in F:
             if part != str(si): continue
             i = idx[tuple(int(c) for c in rgb)]; u = ((i % per) * 4 + 2) / W; v = ((i // per) * 4 + 2) / H
             b = len(xyz)
-            for c in corners: xyz.append(np.array(c) * k); st.append((u, v)); nrm.append(enc(d))
+            for c in corners: xyz.append(np.array(c) * k); st.append((u, v)); dirs.append(np.array(d, float))
             a0, a1, a2 = (np.array(corners[j]) for j in (0, 1, 2))
             if np.dot(np.cross(a1 - a0, a2 - a0), d) > 0: tris += [(b, b + 2, b + 1), (b, b + 3, b + 2)]
             else: tris += [(b, b + 1, b + 2), (b, b + 2, b + 3)]
         if not tris:		# keep the surface's index: one degenerate triangle at the original's first point
-            p0 = np.asarray(s0['xyz'][0][0], float); xyz = [p0, p0, p0]; st = [(0.01, 0.01)] * 3; nrm = [np.int16(0)] * 3; tris = [(0, 1, 2)]
+            p0 = np.asarray(s0['xyz'][rest_of(s0)][0], float); xyz = [p0, p0, p0]; st = [(0.01, 0.01)] * 3; dirs = [np.zeros(3)] * 3; tris = [(0, 1, 2)]
         name = s0['name'] if isinstance(s0['name'], bytes) else str(s0['name']).encode()
-        surfs.append(dict(name=name.rstrip(b'\0') or b's%d' % si, tris=np.array(tris), st=np.array(st), xyz=np.array(xyz, float),
-                          nrm=np.array(nrm, dtype='<i2'), shader=skin_name.encode()))
-        ov = np.asarray(s0['xyz'][0], float); cv = np.array(xyz, float)
+        base = np.array(xyz, float); dirs = np.array(dirs, float)
+        X = np.asarray(s0['xyz'], float); r = rest_of(s0)
+        if animated:
+            fx = []; fn = []
+            for f in range(nF):
+                L, t = affine(X[r], X[f]) if len(X[r]) >= 4 else (np.eye(3), X[f].mean(0) - X[r].mean(0))
+                misfit = max(misfit, float(np.abs(X[r] @ L.T + t - X[f]).max()) if len(X[r]) else 0.0)
+                try: N = dirs @ np.linalg.inv(L)	# normals: the inverse transpose of the move
+                except np.linalg.LinAlgError: N = dirs @ L.T	# a part squashed flat to hide it: any normal will do
+                fx.append(base @ L.T + t); fn.append([enc(dv / (np.linalg.norm(dv) or 1.0)) for dv in N])
+            surfs.append(dict(name=name.rstrip(b'\0') or b's%d' % si, tris=np.array(tris), st=np.array(st), xyz=np.array(fx),
+                              nrm=np.array(fn, dtype='<i2'), shader=skin_name.encode()))
+        else:
+            surfs.append(dict(name=name.rstrip(b'\0') or b's%d' % si, tris=np.array(tris), st=np.array(st), xyz=base,
+                              nrm=np.array([enc(dv) for dv in dirs], dtype='<i2'), shader=skin_name.encode()))
+        ov = np.asarray(s0['xyz'][r], float); cv = base
         if len(np.asarray(s0['tris'])): ov = ov[np.unique(np.asarray(s0['tris']).ravel())]	# only what its triangles draw
         if len(ov) and len(tris) > 1: boxes[si] = float(np.abs(np.r_[ov.min(0) - cv.min(0), ov.max(0) - cv.max(0)]).max())
-    md3io.write(out_md3, os.path.basename(out_md3)[:-4].encode(), surfs)
+    if animated:
+        if orig_path:
+            raw = open(orig_path, 'rb').read(); nT, oT = struct.unpack_from('<i', raw, 80)[0], struct.unpack_from('<i', raw, 96)[0]	# MD3 header: frames 76, tags 80, ofs_tags 96
+            orig = dict(orig, nT=nT, tagbytes=raw[oT:oT + nF * nT * 112])
+        write_frames_md3(out_md3, orig, surfs)
+        print('    %s: %d frames, each part following its own move (largest misfit %.3f units)' % (os.path.basename(out_md3), nF, misfit), flush=True)
+    else:
+        md3io.write(out_md3, os.path.basename(out_md3)[:-4].encode(), surfs)
     return len(F), len(pal), boxes
+
+
 
 
 def main():
@@ -265,6 +364,7 @@ def main():
     report = []; worst = 0.0
     for folder in sorted(uses):
         if any(folder.endswith(x) or ('/' + x + '/') in folder + '/' for x in C.get('skip', [])): continue
+        if os.environ.get('ONLY') and not any(folder.endswith(x) for x in os.environ['ONLY'].split(',')): continue
         src = rule(C['palettes'], folder)
         if src == 'PLAYPAL': pal = Palette(iwad_lumps()[0])
         elif src.startswith('IWAD:'): pal = Palette(iwad_sprite(src[5:]))
@@ -282,8 +382,18 @@ def main():
                 models, used = cubify_obj(tree, folder, md3name, pal, q)
                 nf, nc, boxes = write_obj(models, used, q, os.path.join(od, md3name), md3name[:-4] + '_cube.png')
             elif md3name.lower().endswith('.md3'):
-                model, orig = cubify(tree, folder, md3name, allb, pal, q)
-                nf, nc, boxes = write(model, orig, q, os.path.join(od, md3name), md3name[:-4] + '_cube.png')
+                # an animated model stores every vertex once per frame: the series' cap (GNRC/WoS gunlook.py BUDGET, owner
+                # "keep the cap") holds it to 1,500,000 vertex records, the cubes growing a quarter at a time until it fits
+                qm = q
+                while True:
+                    model, orig = cubify(tree, folder, md3name, allb, pal, qm)
+                    nfr = len(orig['frames'])
+                    if nfr <= 1 or qm >= 3.4 * q: break
+                    est = 4 * sum(len(f_) for mm in model for f_ in [greedy_parts(mm.faces())]) * nfr
+                    if est <= BUDGET: break
+                    print('    %s: %d vertex records over %d frames at %.2f mm, over the cap; larger cubes' % (md3name, est, nfr, qm / q * C.get('cube_mm', 2.0)), flush=True)
+                    qm *= 1.25
+                nf, nc, boxes = write(model, orig, qm, os.path.join(od, md3name), md3name[:-4] + '_cube.png', os.path.join(tree, folder, md3name))
             else: continue
             dev = max(boxes.values()) if boxes else 0.0; worst = max(worst, dev / q)
             report.append('%-34s %-18s faces %6d colours %4d  q %.3f  part boxes within %.2f cubes' % (folder[len(MP):], md3name, nf, nc, q, dev / q))
