@@ -1,5 +1,18 @@
 # RSQ Brutal Wolf VR: handoff (2026-12-17)
 
+## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
+- Hand reloads that failed on the rig (robot, before the no-rig order): Panzerschreck in both hands; StG 44, FG 42,
+  Tesla and Kar98k in one hand each. MG 42, Nebelwerfer and Leichenfaust were never run. Logs /tmp/agB/runs/ (gone with
+  the container if it was reset).
+- No moving parts / no hand reload yet (owner's charter 2026-12-17: every gun with ammo gets both): Panzerfaust,
+  Panzerschreck, Flammenwerfer, Tesla Gewehr, Leichenfaust. Melee (knife, axe, spear, fists) does not reload (owner).
+- tools/cubetwin.py is Vanilla+'s newer copy (b4b048b: greedy meshing, animated twins carry every frame). The committed
+  twins were not regenerated: greedy meshing saves about 1% here, and BW's frame-animated models (boot, grenade, fist,
+  under models/rs_bw/bd, skipped in tools/gunlook/config.json) have no Lego twins yet. Add them with the frames.
+- Work list items 10 to 18 (/home/claude/reads/WOLF_READ.md section H) are open.
+- Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
+  for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
+
 VR hand-reloading 3D weapon pack for Brutal Wolfenstein II v0.2 (`ZMC-BWIIv0.2.pk3`) on QuestZDoom 17.3. Branch
 `qzd-reload`. Source `pk3/`, tools `tools/`. Read first: `rsq_ubqseries/weaponsets/VR_WEAPONSET_LESSONS.md`.
 
