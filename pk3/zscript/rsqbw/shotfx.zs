@@ -57,7 +57,7 @@ class RSQBW_DakkaSpark : Actor
 	States
 	{
 	Spawn:
-		RSDP A 105 Bright;
+		RSDP A 35 Bright;	// work list #10: 105 tics (BD22's) kept 96 sparks alive at once in a fight; one second is enough
 		Stop;
 	Death:
 		TNT1 A 0;
@@ -95,7 +95,7 @@ class RSQBW_DakkaLine : Thinker
 	Vector3 from, dir;
 	double dist, step, tic;
 
-	const DENSITY = 12.0;	// dakka_cl_tracerdensity 0
+	const DENSITY = 12.0;	// dakka_cl_tracerdensity 0: the default; the gap used is the handler's (Bullet Dot Spacing)
 	const SPEED = 256.0;	// dakka_cl_tracerspeed default
 
 	static void Draw(Vector3 a, Vector3 b)
@@ -109,7 +109,9 @@ class RSQBW_DakkaLine : Thinker
 		l.from = a;
 		l.dir = d / len;
 		l.dist = len;
-		l.step = (len % DENSITY) / 2;	// Dakka: startPoint = mod(dist, density) / 2
+		let h = RSQBW_ShotFX.Get();
+		double dn = h ? h.spacing : DENSITY;
+		l.step = (len % dn) / 2;	// Dakka: startPoint = mod(dist, density) / 2
 		l.tic = l.step;
 		l.Tick();	// the first tic's stretch now, as Dakka's script runs inside the shot
 	}
@@ -117,11 +119,12 @@ class RSQBW_DakkaLine : Thinker
 	override void Tick()
 	{
 		let h = RSQBW_ShotFX.Get();	// once per tic, not once per dot (performance, 2026-11-27)
+		double dn = h ? h.spacing : DENSITY;
 		while (step < dist)
 		{
 			RSQBW_ShotFX.PutDotH(h, from + dir * step, tic / SPEED);
-			step += DENSITY;
-			tic += DENSITY;
+			step += dn;
+			tic += dn;
 			if (tic >= SPEED)
 			{
 				tic -= SPEED * int(tic / SPEED);
@@ -138,6 +141,18 @@ class RSQBW_ShotFX : EventHandler
 	const MAX_SPARKS = 96;
 
 	int dots, sparks;
+	// work list #10, BD22 VR's two rows: the gap between a trail's dots and the most dots at once, read once a tic here
+	// (not once a dot)
+	double spacing;
+	int maxDots;
+
+	override void WorldTick()
+	{
+		let sp = CVar.FindCVar('sv_rsqbw_tb_spacing');
+		let md = CVar.FindCVar('sv_rsqbw_tb_maxdots');
+		spacing = sp ? clamp(sp.GetFloat(), 4.0, 64.0) : 12.0;
+		maxDots = md ? clamp(md.GetInt(), 50, MAX_DOTS) : MAX_DOTS;
+	}
 
 	static bool On()
 	{
@@ -168,7 +183,7 @@ class RSQBW_ShotFX : EventHandler
 	// registered handler. It is the same handler for the whole level. (performance, 2026-11-27)
 	static void PutDotH(RSQBW_ShotFX h, Vector3 at, double a)
 	{
-		if (!h || h.dots >= MAX_DOTS)
+		if (!h || h.dots >= (h.maxDots > 0 ? h.maxDots : MAX_DOTS))
 			return;
 		// 2.0.6f (owner 12-05): back to the actor. 2.0.6d's VisualThinker dot broke True Bullets in the headset.
 		let d = RSQBW_DakkaDot(Actor.Spawn('RSQBW_DakkaDot', at));
@@ -193,7 +208,7 @@ class RSQBW_ShotFX : EventHandler
 		while (s < len)
 		{
 			PutDotH(h, a + u * s, s / max(speed, 1.0));
-			s += RSQBW_DakkaLine.DENSITY;
+			s += h && h.spacing > 0 ? h.spacing : RSQBW_DakkaLine.DENSITY;
 		}
 		carry = s - len;
 	}

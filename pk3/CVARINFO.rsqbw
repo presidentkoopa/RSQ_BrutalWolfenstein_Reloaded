@@ -1,5 +1,6 @@
 // RS Brutal Wolf VR Weapons
 user bool  rsqbw_vrreload = true;		// off: the reload button does the whole reload
+user bool  rsqbw_timed_reload = true;	// work list #11: the reload button's reload takes its time (out, then in and the bolt)
 user int   rsqbw_pouch = 0;			// 0 anywhere, 1 low (hip)
 user bool  rsqbw_rig_pouch = true;		// with RSQ Tactical Rig: ammo only from the rig's pouch (as BD22 VR)
 user float rsqbw_pouchdrop = 0.35;		// hip pouch: metres below the eyes
@@ -19,6 +20,8 @@ user bool  rsqbw_punch = true;			// VR punching: a fast swing of a free hand or 
 user bool  rsqbw_eject = true;			// VR: empty cases leave from each gun's own ejection port
 server bool sv_rsqbw_true_bullets = true;	// hitscans of the RSQBW guns fly as real rounds (rounds.zs)
 server float sv_rsqbw_round_speed = 80.0;	// map units a tic (BD22 VR Weapons' default)
+server float sv_rsqbw_tb_spacing = 12.0;	// work list #10: True Bullets dot spacing (BD22 VR's sv_rsq_tb_spacing; 12 the full trail)
+server int sv_rsqbw_tb_maxdots = 600;		// and dot limit (sv_rsq_tb_maxdots; 600 the full amount)
 user int   rsqbw_hand_tone = 0;			// 0 as drawn, 1..17 (BD22 VR Weapons' tones)
 server int sv_rsqbw_ballistics = 1;		// enhanced impacts and projectile trails: 0 off, 1 Low, 2 Max (server: they use playsim random)
 user bool  rsqbw_altfire = true;		// the secondary trigger: fire selectors, the M30's rifle barrel and both barrels, the Kar98k's rifle grenade, slam fire

@@ -104,7 +104,7 @@ class RSQ_Hands : Weapon
 		Vector3 k = pm.OffhandPos + RSQBW_Util.ToUnits(f * 0.02 - u * 0.043);
 		if (!swing) swing = new('RSQBW_Swing');
 		if (!free || !PunchOn(p)) { swing.Reset(); handSpeed = 0; return; }
-		bool blow = swing.Tick(pm, k, 2.5, true);		// 2.5 m/s in the body frame: BD22 VR Weapons' PUNCH
+		bool blow = swing.Tick(pm, k, 2.5, true, 1);		// 2.5 m/s in the body frame: BD22 VR Weapons' PUNCH
 		handSpeed = swing.speedMS;
 		if (!blow) return;
 		class<Actor> hit = RSQBW_Util.ClsActor('MeleeStrike2');

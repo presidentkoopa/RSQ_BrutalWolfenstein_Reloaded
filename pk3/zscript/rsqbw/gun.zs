@@ -34,7 +34,7 @@ class RSQBW_Gun : Weapon abstract
 	//   ALT_GRENADE  the Kar98k's cup launcher: one of Brutal Wolfenstein's grenades, thrown hard
 	// rSlam: a pump gun with no trigger disconnector (the M1897 trench gun) fires as the pump closes if the trigger is held.
 	// (Rifle butts and pistol whips are left to RSQ Melee.)
-	enum EAlt { ALT_NONE, ALT_SELECT, ALT_DRILLING, ALT_GRENADE };
+	enum EAlt { ALT_NONE, ALT_SELECT, ALT_DRILLING, ALT_GRENADE, ALT_MELEE };	// ALT_MELEE: the knife's punch, the axe's sweep (melee.zs)
 	int rAlt;
 	bool rSlam, semi, both, rifleLoaded, rifleInit;
 	bool second;		// two of this gun are carried (dual.zs): set on the main-hand class
@@ -273,6 +273,7 @@ class RSQBW_Gun : Weapon abstract
 		Super.DoEffect();
 		let pm = PlayerPawn(Owner);
 		if (!pm || !pm.player || !rigReady) return;
+		QuickReloadTick(pm);
 		let plr = pm.player;
 		if (sndMute > 0) sndMute--;
 		if (noAmmoWait > 0) noAmmoWait--;
@@ -874,7 +875,26 @@ class RSQBW_Gun : Weapon abstract
 
 	// The whole reload at once: the Reload button with VR Reloading off or no free hand, and the dual-wield gesture. Each
 	// step is done only if there is something to do, so with an empty reserve the rounds still in the gun are chambered.
+	// work list #11: the reload button's reload plays in time (Timed Button Reload, rsqbw_timed_reload, on by default): the
+	// magazine or the action comes out now, the refill and the bolt follow QRTICS later, and the gun cannot fire between.
+	// Off: everything at once, as before.
+	const QRTICS = 24;
+	int qrWait;
 	void QuickReload(PlayerPawn pm)
+	{
+		if (direct || held != H_NONE || !Ammo1 || qrWait > 0) return;
+		if (!pm || !pm.player || !Opt(pm.player, 'rsqbw_timed_reload', true)) { DoQuickReload(pm); return; }
+		bool needs = (rFeed == F_MAG) ? (Ammo1.Amount > 0 && !(magIn && magRounds >= rMagCap)) : (min(rMagCap - magRounds, Ammo1.Amount) > 0);
+		if (!needs) { DoQuickReload(pm); return; }	// nothing to load: only the action (shut, chamber), at once
+		if (rFeed == F_MAG && magIn && !rMagConsume) { Snd(sMagOut); ShowGunMag(pm.player, false); }
+		else if (rAction == A_BREAK || rAction == A_MANUAL || rFeed == F_PORT) Snd(sBoltBack);
+		qrWait = (rFeed == F_MAG) ? QRTICS : QRTICS + 4 * min(min(rMagCap - magRounds, Ammo1.Amount), 6);
+	}
+	void QuickReloadTick(PlayerPawn pm)
+	{
+		if (qrWait > 0 && --qrWait == 0) DoQuickReload(pm);
+	}
+	void DoQuickReload(PlayerPawn pm)
 	{
 		if (direct || held != H_NONE || !Ammo1) return;
 		bool did = false;
@@ -945,7 +965,7 @@ class RSQBW_Gun : Weapon abstract
 
 	virtual bool CanShoot()
 	{
-		if (needRelease || held == H_BOLT) return false;
+		if (needRelease || held == H_BOLT || qrWait > 0) return false;
 		if (rExtra == X_LID && (lidOpen || lidF > 0.05) && ManualOn()) return false;
 		if (direct) return Ammo1 && Ammo1.Amount >= max(1, rPerShot);
 		switch (rAction)
@@ -1247,6 +1267,12 @@ class RSQBW_Gun : Weapon abstract
 			// no secondary on this gun: it says so with a click, once per pull
 			if (!w.rNoTrigger) A_StartSound(w.sDry, CHAN_AUTO, CHANF_DEFAULT, 0.7);
 			return ResolveState("AltHeld");
+		}
+		if (w.rAlt == ALT_MELEE)
+		{
+			let m = RSQBW_Melee(w);
+			if (m && PlayerPawn(self)) m.AltStrike(PlayerPawn(self));
+			return ResolveState("AltWait");
 		}
 		if (w.rAlt == ALT_SELECT)
 		{

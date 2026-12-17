@@ -27,8 +27,14 @@ class RSQBW_Swing play
 	void Reset() { count = 0; ready = false; speedMS = 0; }
 
 	// true on the tic a blow lands. jab: a punch (forward rules); otherwise a blade swing in any direction.
-	bool Tick(PlayerPawn mo, Vector3 hand, double ms, bool jab)
+	// ctrl: the controller the hand point hangs off (0 the gun hand, AttackPos; 1 the off hand, OffhandPos). Work list #12:
+	// the engine writes those only when it draws a frame, so a tic with no frame read the hand where the last frame left it
+	// while the body had walked on: a still arm read as a swing while running. RSQBW_HandSync (the series' template,
+	// rsq_ubqseries tools/handsync) carries the frame's hand to where the body is now; the same shift moves this point.
+	bool Tick(PlayerPawn mo, Vector3 hand, double ms, bool jab, int ctrl = 0)
 	{
+		Vector3 field = ctrl == 0 ? mo.AttackPos : mo.OffhandPos;
+		hand += RSQBW_HandSync.Fix(mo, field, ctrl) - field;
 		let cv = CVar.FindCVar('vr_vunits_per_meter');
 		double vu = cv ? cv.GetFloat() : 34;
 		if (vu <= 0) vu = 34;

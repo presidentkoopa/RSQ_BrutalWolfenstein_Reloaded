@@ -14,8 +14,17 @@
 - test31: work list #14 in part: the MG 42 belt box takes BD22's MG 42 hold (J). The rocket hold (I) was tried for the
   Panzerfaust and Panzerschreck and NOT kept: it holds the rocket crosswise and puts the hands further apart (Panzerschreck
   60 cm at the seat, 98 when caught, against 52 and 92 with D); the Panzerfaust passes the rig with D.
-- Work list items 10 to 13 and 15 to 18 (/home/claude/reads/WOLF_READ.md section H) are open; 15 to 18 need the owner
-  (posed hands, his eye on lighter meshes, a stick-grenade model and a scope style, the CUM rifle decision).
+- test32 (2026-12-17, delivered, not loaded): work list 10 to 13. #10 sv_rsqbw_tb_spacing / sv_rsqbw_tb_maxdots (menu rows,
+  read once a tic in RSQBW_ShotFX.WorldTick), sparks 35 tics (were 105); the per-tic lookups left (VUPM, Lefty) were not
+  cached: small, no compile here. #11 rsqbw_timed_reload (QuickReload -> out now, DoQuickReload QRTICS later; CanShoot
+  false between). #12 RSQBW_HandSync (series template, tools/handsync; first in GameInfo AddEventHandlers), swing.zs Tick
+  shifts the hand point by the sync's correction (ctrl 0 gun hand, 1 off-hand punch). #13 ALT_MELEE: knife MeleeStrike2
+  punch (berserk MeleeStrike1Smash x2), axe AltAxeAttack at 0 / +-20 (berserk x2); Spear trigger = SOD.dec Fire
+  (SpearProjectile, one SpearAmmo each, UNMLOP loop on CHAN_7, six then 30 tics, UNMSTO), thrust with no ammo.
+  #18 owner: no CUM rifle: BWCUM out of KEYCONF slot 3.
+- Owner 2026-12-17: no posed hands for now; all meshes and Lego models stay as they are (#15, #16 closed). #17: a Lego
+  stick grenade (our CubeKit way, from Brutal Wolfenstein's own grenade art) to be used in the mesh set too; scopes and
+  flash / backblast still open.
 - Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
   for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
 
