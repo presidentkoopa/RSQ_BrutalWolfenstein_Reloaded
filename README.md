@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/img/title.gif" alt="Brutal Wolf VR"></h1>
 
 <p align="center"><b>Brutal Wolfenstein in VR, with every gun in your hands and every magazine in the other.</b><br>
-<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test27 · QuestZDoom 17.3 · not headset-confirmed yet</sub></p>
+<sub>RS Brutal Wolf VR Weapons (RSQBW) · build test29 · QuestZDoom 17.3</sub></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by agentic **Claude**.
 
