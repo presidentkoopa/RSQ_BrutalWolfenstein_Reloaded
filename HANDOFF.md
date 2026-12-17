@@ -1,4 +1,4 @@
-# RSQ Brutal Wolf VR: handoff (2026-12-16)
+# RSQ Brutal Wolf VR: handoff (2026-12-17)
 
 VR hand-reloading 3D weapon pack for Brutal Wolfenstein II v0.2 (`ZMC-BWIIv0.2.pk3`) on QuestZDoom 17.3. Branch
 `qzd-reload`. Source `pk3/`, tools `tools/`. Read first: `rsq_ubqseries/weaponsets/VR_WEAPONSET_LESSONS.md`.
@@ -8,6 +8,19 @@ VR hand-reloading 3D weapon pack for Brutal Wolfenstein II v0.2 (`ZMC-BWIIv0.2.p
 - Build: test28, built from this commit as `/tmp/wolf_build/RSQBW-test28.pk3` (`cd pk3 && zip -r -X`). Not copied to
   `rsq_ubqseries/weaponsets/BrutalWolf_VR/` (test27 is still the file there). Not pushed.
 - Work list: `/home/claude/reads/WOLF_READ.md` section H. Items 1 to 9 are in test28. Items 10 to 18 are open.
+
+## test29 (2026-12-17): Gun Look, menus
+
+- Gun Look at the top of the options (Cube by default): 133 cube twins of the gun models, about 2 mm cubes, 1.8M faces,
+  each gun coloured from its Brutal Wolfenstein pickup sprite (knife, axe and spear have none: Doom's palette). 53 twin
+  classes, every part within 1.00 cube of its original, so the reload numbers stand. tools/cubetwin.py, tools/gunlook/,
+  MODELDEF.rsqbwcube, zscript/rsqbwc.
+- Menus: the Test and Debug page shows its tooltips, the "(m)" label is gone, Replace Weapons has a row.
+- README: Gun Look and Progress sections with the cube render sheet.
+- Rig before the owner's no-rig order (logs /tmp/agB/runs/): RSQ Wheel shows 32 cards (31 weapons and the fists); hand
+  reloads 36 of 42 pass (StG 44, FG 42, Tesla and Kar98k fail in one hand each, the Panzerschreck in both); MG 42,
+  Nebelwerfer and Leichenfaust not run. The screenshots did not frame the gun, so the cube guns are not seen on the rig.
+- Owner: commit and deliver test29 (2026-12-17); he checks the cube look in the headset.
 
 ## What test28 changed
 

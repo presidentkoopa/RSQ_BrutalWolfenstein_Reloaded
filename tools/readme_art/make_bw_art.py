@@ -51,7 +51,8 @@ def arsenal():
 
 HEADS = {'install': 'INSTALL', 'the-guns': 'THE GUNS', 'reloading': 'RELOADING', 'two-guns': 'TWO GUNS',
          'shooting': 'SHOOTING', 'hands-on': 'DOORS & BLADES', 'series': 'THE SERIES', 'options': 'OPTIONS',
-         'under-the-hood': 'UNDER THE HOOD', 'not-yet': 'NOT YET', 'credits': 'CREDITS'}
+         'under-the-hood': 'UNDER THE HOOD', 'not-yet': 'NOT YET', 'credits': 'CREDITS', 'gun-look': 'GUN LOOK',
+         'progress': 'PROGRESS'}
 
 def headings():
     for name, text in HEADS.items():

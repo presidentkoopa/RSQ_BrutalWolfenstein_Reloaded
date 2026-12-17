@@ -37,6 +37,21 @@ ZMC-BWIIv0.2.pk3  ->  RSQBW-test27.pk3  ->  any RSQ series pk3s
 
 <p align="center"><img src="docs/img/divider.png" alt=""></p>
 
+<a name="gun-look"></a><img src="docs/img/h2_gun-look.gif" alt="Gun Look">
+
+<p align="center"><img src="docs/img/gun_look_cube_guns.png" alt="Every Brutal Wolf VR gun in the cube look, side and three-quarter" width="100%"></p>
+
+**Gun Look**, at the top of the options page, switches every gun between cubes and its own model. **Cube is the
+default.** Each gun's own model is sampled into cubes of 2 mm, every cube in the nearest of the colors Brutal
+Wolfenstein drew that gun with (its pickup sprite; the knife, axe and spear, which have none, take Doom's palette).
+Every moving part (magazine, bolt, slide, toggle, pump, barrels, cylinder, cover, belt, the round in your hand) stays its
+own part within one cube of where the model has it, so every reload works the same in both looks. The gun in your
+hand, its off-hand copy, the parts in your off hand and the dropped magazines change together. 133 models, 1.8 million
+faces; `tools/cubetwin.py` makes them (`tools/gunlook/config.json`, reading the sprites from Brutal Wolfenstein's own
+pk3).
+
+<p align="center"><img src="docs/img/divider.png" alt=""></p>
+
 <a name="the-guns"></a><img src="docs/img/h2_the-guns.gif" alt="The guns">
 
 **28 guns and three blades.** The first build replaced Brutal Wolfenstein's 26 weapons; the Golden Luger, the blue
@@ -157,13 +172,13 @@ needs the other. On test27, each series mod was run alone and all together with 
 **Options → Brutal Wolf VR Weapons**, also on Brutal Wolfenstein's own Options screen and Gameplay page. Laid out like
 BD22 VR Reloaded's page, with the same section names:
 
-- **Top:** VR Hands, Hand Skin Tone, HUD Ammo.
+- **Top:** Gun Look (Cube or Original), VR Hands, Hand Skin Tone, HUD Ammo.
 - **Reloading:** VR Reloading, Magazine From (anywhere, or low at the hip), Rig Pouch Only, Shells Per Insert (1 to 4,
   default 2), Auto Slide Release (on), Manual Bolt And Pump (off), Non-Standard Reloads (off).
 - **Combat:** True Bullets, Ballistics, VR Punching, Slide Doors By Hand.
 - **Weapons:** Alt-Fires, Recoil, Two-Hand Grip. **Casings:** Cases From The Port.
 - **Dual Wield** page: the switch, Needs A Second Gun, and the 18 guns one by one.
-- **Test and Debug** page: Hip Pouch Depth, True Bullet Speed.
+- **Test and Debug** page: Hip Pouch Depth, True Bullet Speed, Replace Weapons.
 
 Every row shows a one-line tip in the series' tooltip panel. The manual details are off as shipped, so every gun fires
 without working a part:
@@ -204,11 +219,21 @@ for its VR gun by name, at run time. **4,028 lines of ZScript** in `pk3/zscript/
 
 <p align="center"><img src="docs/img/divider.png" alt=""></p>
 
+<a name="progress"></a><img src="docs/img/h2_progress.gif" alt="Progress">
+
+- **test29 (2026-12-17):** Gun Look: cube guns for every gun, Cube by default. Every options page has the tooltip panel and a
+  tip on every row (Test and Debug too), Replace Weapons has its row. Every weapon shows in RSQ Wheel (32 cards with all 31
+  given and the fists).
+- **test28:** dual from the parent's pickups, the series' buttons, the sound table, the manual actions behind options, the
+  tooltip panel.
+
+<p align="center"><img src="docs/img/divider.png" alt=""></p>
+
 <a name="not-yet"></a><img src="docs/img/h2_not-yet.gif" alt="Not yet">
 
 - **Off-hand poses** are next ([NEXT.md](NEXT.md)): many holds on magazines, shells and clips are wrong, and the off
   hand needs a posed support grip on every gun and poses for riding the slide, pulling the bolt and working the pump.
-- **Blocked:** the stick grenade (needs a model), and voxels (there is no Wolfenstein voxel pack).
+- **Blocked:** the stick grenade (needs a model).
 - The state of things for the next session is in [HANDOFF.md](HANDOFF.md).
 
 <p align="center"><img src="docs/img/divider.png" alt=""></p>

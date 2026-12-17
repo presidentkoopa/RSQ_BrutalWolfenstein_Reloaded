@@ -1,3 +1,9 @@
+OptionValue "RSQBWC_Look"
+{
+	1, "Cube"
+	0, "Original"
+}
+
 // RS Brutal Wolf VR Weapons options. Short labels, On / Off; tuning on "Test and Debug".
 AddOptionMenu "OptionsMenu"
 {
@@ -30,6 +36,8 @@ OptionMenu "RSQBW_Options"
 	// "// tip:" line, from language.rstips. tools/gen_tips.py writes both. One short plain sentence per tip.
 	Class "RSQBW_TipMenu"
 	Title "BRUTAL WOLF VR WEAPONS"
+	// tip: Shows your guns as cubes in Brutal Wolfenstein's own colors, or as their own models.
+	Option "Gun Look", "rsqbw_look", "RSQBWC_Look"
 	// tip: Shows your VR hands on the controllers.
 	Option "VR Hands", "rsqbw_hands", "OnOff"
 	// tip: Changes the color of your VR hands.
@@ -133,14 +141,19 @@ OptionMenu "RSQBW_DualOptions"
 // Test and Debug takes no Class (the series: no tooltip panel there); the tips are kept for the README's table.
 OptionMenu "RSQBW_Debug"
 {
+	Class "RSQBW_TipMenu"
 	Title "TEST AND DEBUG"
 	StaticText "Reloading", 1
-	// tip: How far below your eyes the low magazine spot sits.
-	Slider "Hip Pouch Depth (m)", "rsqbw_pouchdrop", 0.15, 0.80, 0.05, 2
+	// tip: How far below your eyes the low magazine spot sits, in meters.
+	Slider "Hip Pouch Depth", "rsqbw_pouchdrop", 0.15, 0.80, 0.05, 2
 	StaticText " "
 	StaticText "Bullets", 1
-	// tip: How fast True Bullets fly.
+	// tip: How fast True Bullets fly. 80 is the standard.
 	Slider "True Bullet Speed", "sv_rsqbw_round_speed", 20, 400, 10, 0
+	StaticText " "
+	StaticText "Debug", 1
+	// tip: Brutal Wolfenstein's weapons become the VR guns. Off keeps its own weapons.
+	Option "Replace Weapons", "sv_rsqbw_replace", "OnOff"
 }
 
 OptionValue "RSQBW_HandTone"

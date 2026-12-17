@@ -3,6 +3,9 @@
 [enu default]
 
 RSTIP_RSQBW_Options__ACCENT = "D070E0";
+RSTIP_RSQBW_Options_GunLook = "Shows your guns as cubes in Brutal Wolfenstein's own colors, or as their own models.";
+RSTIP_RSQBW_Options_GunLook_D = "Cube";
+RSTIP_RSQBW_Options_GunLook_V = "1";
 RSTIP_RSQBW_Options_VRHands = "Shows your VR hands on the controllers.";
 RSTIP_RSQBW_Options_VRHands_D = "On";
 RSTIP_RSQBW_Options_VRHands_V = "1";
@@ -119,3 +122,14 @@ RSTIP_RSQBW_DualOptions_GatlingGun_V = "1";
 RSTIP_RSQBW_DualOptions_Teslagewehr = "Lets you carry this gun in pairs.";
 RSTIP_RSQBW_DualOptions_Teslagewehr_D = "On";
 RSTIP_RSQBW_DualOptions_Teslagewehr_V = "1";
+
+RSTIP_RSQBW_Debug__ACCENT = "D070E0";
+RSTIP_RSQBW_Debug_HipPouchDepth = "How far below your eyes the low magazine spot sits, in meters.";
+RSTIP_RSQBW_Debug_HipPouchDepth_D = "0.35";
+RSTIP_RSQBW_Debug_HipPouchDepth_V = "0.35";
+RSTIP_RSQBW_Debug_TrueBulletSpeed = "How fast True Bullets fly. 80 is the standard.";
+RSTIP_RSQBW_Debug_TrueBulletSpeed_D = "80";
+RSTIP_RSQBW_Debug_TrueBulletSpeed_V = "80";
+RSTIP_RSQBW_Debug_ReplaceWeapons = "Brutal Wolfenstein's weapons become the VR guns. Off keeps its own weapons.";
+RSTIP_RSQBW_Debug_ReplaceWeapons_D = "On";
+RSTIP_RSQBW_Debug_ReplaceWeapons_V = "1";

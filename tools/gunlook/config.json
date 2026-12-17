@@ -1,0 +1,52 @@
+{
+ "tree": "/home/claude/rsq_brutalwolfenstein_reloaded/pk3",
+ "models": "models/rs_bw/",
+ "cube": "models/rs_bw_cube/",
+ "twin": "RSQBWC_",
+ "cvar": "rsqbw_look",
+ "handler": "RSQBWC_GunLook",
+ "zscript": "zscript/rsqbwc/gunlook.zs",
+ "out_modeldef": "MODELDEF.rsqbwcube",
+ "modeldefs": "MODELDEF.*",
+ "cube_mm": 2.0,
+ "clear_skins": [],
+ "parent_pk3": "/home/claude/src/bwii/ZMC-BWIIv0.2.pk3",
+ "skip": [
+  "debris",
+  "fx",
+  "bd"
+ ],
+ "palettes": {
+  "*": "PLAYPAL",
+  "rs_bw/mp40": "PK3:Sprites/Weapons/MP40/MP40Y0.png",
+  "rs_bw/colt1911": "PK3:Sprites/Weapons/1911/COLPA0.png",
+  "rs_bw/waltherp38": "PK3:Sprites/Weapons/WaltherP38/WP8PA0.png",
+  "rs_bw/lugerp08": "PK3:Sprites/Weapons/Luger/WP1PA0.png",
+  "rs_bw/revolver357": "PK3:Sprites/Weapons/Revolver/RVICA0.png",
+  "rs_bw/thompsonm1a1": "PK3:Sprites/Weapons/Thompson/THMPA0.png",
+  "rs_bw/ppsh41": "PK3:Sprites/Weapons/PPSH41/PPSZA0.png",
+  "rs_bw/stg44": "PK3:Sprites/Weapons/STG44/STGIA0.png",
+  "rs_bw/fg42": "PK3:Sprites/Weapons/FG42/FG4WA0.png",
+  "rs_bw/bar": "PK3:Sprites/Weapons/BAR/BARWA0.png",
+  "rs_bw/trenchgun": "PK3:Sprites/Weapons/TrenchGun/WINTA0.png",
+  "rs_bw/auto5": "PK3:Sprites/Weapons/Auto-5/WP7PA0.png",
+  "rs_bw/m30": "PK3:Sprites/Weapons/M30 Luftwaffe Drilling/M30PA0.png",
+  "rs_bw/aa12": "PK3:Sprites/Weapons/Joke Weapons/AA12/A12WA0.png",
+  "rs_bw/g43": "PK3:Sprites/Weapons/G43/G3GPA0.png",
+  "rs_bw/m1garand": "PK3:Sprites/Weapons/M1Garand/GARPA0.png",
+  "rs_bw/kar98k": "PK3:Sprites/Weapons/Kar98k/Scoped/WPAPA0.png",
+  "rs_bw/mg42": "PK3:Sprites/Weapons/MG42/HBUSD0.png",
+  "rs_bw/gatling": "PK3:Sprites/Weapons/Gatling/CKPUA0.png",
+  "rs_bw/panzerfaust": "PK3:Sprites/Weapons/Panzerfaust/PNZ3A0.png",
+  "rs_bw/panzerschreck": "PK3:Sprites/Weapons/Panzershreck/PANPA0.png",
+  "rs_bw/flammenwerfer": "PK3:Sprites/Weapons/Flamethrower/WP6PA0.png",
+  "rs_bw/teslagewehr": "PK3:Sprites/Weapons/Tesla/TLPKA0.png",
+  "rs_bw/nebelwerfer": "PK3:Sprites/Weapons/Nebelwerfer/NEBLA0.png",
+  "rs_bw/leichenfaust": "PK3:Sprites/Weapons/Leichenfaust/Ausf. 1944/LFPKA0",
+  "rs_bw/lugerp08gold": "PK3:Sprites/Weapons/Golden Luger/GDSTA0.png",
+  "rs_bw/mp40blue": "PK3:Sprites/Weapons/Joke Weapons/BLUEMP40/BP40Y0.png"
+ },
+ "cm_per_unit": {
+  "*": 100.0
+ }
+}

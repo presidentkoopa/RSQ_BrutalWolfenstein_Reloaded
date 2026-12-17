@@ -45,3 +45,4 @@ user bool  rsqbw_dualgun_mg42 = true;
 user bool  rsqbw_dualgun_gatling = true;
 user bool  rsqbw_dualgun_tesla = true;
 user bool  rsqbw_hud_ammo = true;		// each hand's ammunition on the HUD
+user int rsqbw_look = 1;			// Gun Look (owner 2026-12-16/17): 1 the cube guns, 0 the guns' own models (tools/cubetwin.py)
